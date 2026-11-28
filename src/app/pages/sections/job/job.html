@@ -1,0 +1,32 @@
+<section id="experiencia">
+    <h2>{{ 'Experiência' | adsT }}</h2>
+    <div>
+        @for (item of job(); track $index) {
+        <article class="job">
+            <h3>{{ item.roles | pluckJoin:'title' }}</h3>
+            <p class="org">
+                {{ item.company | adsT }} - 
+                {{ item.location | adsT }} -
+                {{ item.roles | pluckJoin:'type': '/' | adsT }}
+            </p>
+            <p class="when">
+                {{ item.roles | dateRange:'startDate':'endDate':' - ':('Atualmente' | adsT) }}
+                @if (item.roles | roleProgression; as progression) {
+                    - {{ progression | adsT }}
+                }
+                - {{ item.roles | dateDuration }}
+            </p>
+
+            @if (item.roles | mergeDescriptions; as descriptions) {
+                @if (descriptions.length > 0) {
+                    <ul class="description-list">
+                    @for (listItem of descriptions; track listItem) {
+                        <li [innerHTML]="listItem"></li>
+                    }
+                    </ul>
+                }
+            }
+        </article>
+        }
+  </div>
+</section>

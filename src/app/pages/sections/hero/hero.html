@@ -1,0 +1,15 @@
+  <div class="hero" id="sobre">
+    <span class="eyebrow">{{ 'Desenvolvedor Full Stack' | adsT }}</span>
+    <h1 adsTypewriter="42" (done)="statsTw.start()">{{ 'Migro sistemas legados e construo' | adsT }} <em>{{ 'software corporativo.' | adsT }}</em></h1>
+    <p class="lead">{{ 'Mais de 8 anos de experiência em migração de sistemas legados, bibliotecas de componentes, integrações bancárias via API, sistemas corporativos e mobile multiplataforma. Baseado em João Pessoa, Paraíba.' | adsT }}</p>
+    <div class="cta">
+      <a class="btn p" routerLink="/" fragment="contato">{{ 'Entrar em contato' | adsT }}</a>
+      <a class="btn" href="https://linkedin.com/in/andersonpdasilva" target="_blank" rel="noopener">LinkedIn</a>
+      <button type="button" style="min-height: 44px" (click)="print()">{{ 'Salvar como PDF' | adsT }}</button>
+    </div>
+    <div class="stats" adsTypewriter="16" [auto]="false" #statsTw="adsTypewriter">
+      @for (s of stats; track s.level) {
+        <div><b>{{ s.item }}</b><span>{{ s.level | adsT }}</span></div>
+      }
+    </div>
+  </div>

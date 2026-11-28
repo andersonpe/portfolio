@@ -1,0 +1,1 @@
+export type SiteTheme = 'auto' | 'light' | 'dark';

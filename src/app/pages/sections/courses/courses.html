@@ -1,0 +1,7 @@
+  <section id="cursos"><h2>{{ 'Cursos e certificados' | adsT }}</h2><div>
+    <div class="filters"><ads-filter-chips [options]="courseOptions()" [(value)]="courseCat" [label]="'Filtrar cursos' | adsT" /></div>
+    @for (g of visibleCourses(); track g.title) {
+      <div class="grp"><b>{{ g.title | adsT }}</b><span>{{ g.text | adsT }}</span></div>
+    }
+    <p style="margin: 28px 0 0"><a class="lk" routerLink="/documentos/certificados">{{ 'Ver certificados →' | adsT }}</a></p>
+  </div></section>

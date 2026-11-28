@@ -1,0 +1,2 @@
+Esta pasta é preenchida por: node scripts/copy-fonts.mjs  (veja o README, seção "Fontes hospedadas no projeto").
+Commite os arquivos .woff2 gerados aqui.

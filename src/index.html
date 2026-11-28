@@ -1,13 +1,57 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <title>Portfolio</title>
+  <title>Anderson Pereira da Silva — Desenvolvedor Full Stack</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Desenvolvedor Full Stack com mais de 8 anos de experiência em migração de sistemas legados, bibliotecas de componentes e integrações bancárias via API.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2306392F'/%3E%3Ctext x='30' y='47' text-anchor='middle' font-size='46' font-family='Georgia,serif' fill='%23FAF7F2'%3Ea%3C/text%3E%3Ccircle cx='47' cy='44' r='4' fill='%238FD0B2'/%3E%3C/svg%3E">
+    <script>
+  (function() {
+      // Tenta ler o cookie 'theme'
+      const match = document.cookie.match(/(?:^|;\s*)theme=([^;]*)/);
+      const savedTheme = match ? match[1] : null;
+      
+      // Se não houver cookie, verifica a preferência do sistema operacional
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+      console.log("Tema: ", theme)
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+      }
+    })();
+  </script>
+  <!-- <meta name="color-scheme" content="light dark">
+  <script>
+    /* Aplica o tema e o idioma salvos ANTES da primeira pintura (evita o "flash" do tema claro).
+       Usa as mesmas chaves do ThemeService ('ads-theme') e do I18nService ('ads-lang'). */
+    (function () {
+      try {
+        var d = document.documentElement, t = localStorage.getItem('ads-theme'), l = localStorage.getItem('ads-lang');
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+        if (l !== 'pt' && l !== 'en') l = (navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en';
+        d.lang = l === 'en' ? 'en' : 'pt-BR';
+      } catch (e) { /* armazenamento indisponível: segue o tema do sistema */ }
+    })();
+  </script>
+  <style>
+    /* Fundo e cor do primeiro quadro, iguais aos tokens de styles.css (a folha de estilos pode chegar depois do HTML) */
+    :root { --ads-bg: #FAF7F2; --ads-fg: #1C1B19; color-scheme: light; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --ads-bg: #0B1A16; --ads-fg: #F2EEE6; color-scheme: dark; } }
+    :root[data-theme='dark'] { --ads-bg: #0B1A16; --ads-fg: #F2EEE6; color-scheme: dark; }
+    html, body { margin: 0; background: var(--ads-bg); color: var(--ads-fg); }
+  </style> -->
+  <meta name="description" content="Desenvolvedor Full Stack com mais de 8 anos de experiência em migração de sistemas legados, bibliotecas de componentes e integrações bancárias via API.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2306392F'/%3E%3Ctext x='30' y='47' text-anchor='middle' font-size='46' font-family='Georgia,serif' fill='%23FAF7F2'%3Ea%3C/text%3E%3Ccircle cx='47' cy='44' r='4' fill='%238FD0B2'/%3E%3C/svg%3E">
+  <!-- Fontes hospedadas no projeto (rode: node scripts/copy-fonts.mjs). Pré-carregadas para chegarem junto com o JavaScript, sem troca visível. -->
+  <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fraunces-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
-  <apds-root></apds-root>
+  <app-root></app-root>
 </body>
 </html>

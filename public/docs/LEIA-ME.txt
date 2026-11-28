@@ -1,0 +1,2 @@
+Coloque aqui os arquivos de documentos (PDFs e imagens).
+Os nomes esperados estão em src/app/data/docs.data.ts (campo "file"), por exemplo: docs/CV_-_11-2026.pdf
