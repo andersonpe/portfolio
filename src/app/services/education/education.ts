@@ -6,6 +6,7 @@ import { I18nService } from "../i18n/i18n.service";
 
 @Service()
 export class EducationService {
+    
     private readonly i18n = inject(I18nService);
 
     private readonly dataByLang: Record<string, EducationItem[]> = {

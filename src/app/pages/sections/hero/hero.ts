@@ -25,7 +25,7 @@ export class Hero {
   protected readonly i18n = inject(I18nService);
   protected readonly statsService = inject(StatsService);
   
-  readonly stats = this.statsService.getData();
+  readonly stats = this.statsService.stats;
 
   protected print(): void { 
     window.print(); 

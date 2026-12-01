@@ -1,10 +1,30 @@
-import { Service } from "@angular/core";
-import { STATS } from "../../data/stats/stats.data";
+import { computed, inject, Service } from "@angular/core";
+import { STATS as STATS_PT } from "../../data/stats/stats.pt.data";
+import { STATS as STATS_EN } from "../../data/stats/stats.en.data";
 import { JOB } from "../../data/job/job.pt.data";
 import { StatsItem } from "../../types/StatsItem";
+import { I18nService } from "../i18n/i18n.service";
 
 @Service()
 export class StatsService {
+
+    private readonly i18n = inject(I18nService);
+
+    private readonly dataByLang: Record<string, StatsItem[]> = {
+        pt: STATS_PT,
+        'pt-BR': STATS_PT,
+        en: STATS_EN,
+        'en-US': STATS_EN,
+    };
+
+    readonly stats = computed<StatsItem[]>(() => {
+        const currentLang = this.i18n.lang(); 
+        let list = this.dataByLang[currentLang] ?? STATS_PT;
+
+        list = this.transformData(list);
+
+        return list;
+    });
 
     private calcExperience(inclusive: boolean = true): string {
 
@@ -86,13 +106,13 @@ export class StatsService {
         return remainingMonths > 0 ? `${years}+` : `${years}`;
     }
 
-    public getData(): StatsItem[] {
-        STATS.forEach((s: StatsItem) => {
-            if (s.dynamic && 'anos de experiência' === s.level) {
+    private transformData(items: StatsItem[]): StatsItem[] {
+        items.forEach((s: StatsItem) => {
+            if (s.dynamic && this.i18n.t('anos de experiência') === s.level) {
                 s.item = this.calcExperience();
             }
         });
-        return STATS;
+        return items;
     }
     
 }

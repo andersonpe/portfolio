@@ -1,23 +1,24 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@angular/core";
 import { AdsTranslatePipe, I18nService } from "../../../services/i18n/i18n.service";
-import { EducationService } from "../../../services/education/education";
-import { AdsFilterChips } from "../../../ui/filter-chips";
-import { PostLayout } from "../../../shared/post-layout";
-import { POSTS } from '../../../data/posts.data';
 import { SKILLS } from "../../../data/cv.data";
+import { LanguagesService } from "../../../services/languages/languages.service";
+import { RouterLink } from "@angular/router";
 
 @Component({
     selector: 'apds-languages',
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         AdsTranslatePipe,
-        AdsFilterChips,
-        PostLayout
+        RouterLink
     ],
     templateUrl: 'languages.html',
 })
 export class Languages {
   protected readonly i18n = inject(I18nService);
+
+  protected readonly languagesService = inject(LanguagesService);
+    
+  readonly languages = this.languagesService.languages;
 
     protected readonly skillCat = signal('todos');
     protected readonly skillOptions = computed(() => [

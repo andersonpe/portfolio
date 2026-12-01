@@ -1,5 +1,27 @@
-  <section id="idiomas"><h2>{{ 'Idiomas' | adsT }}</h2><div>
-    <div class="job"><h3>{{ 'Português' | adsT }}</h3><p class="org">{{ 'Nativo' | adsT }}</p></div>
-    <div class="job"><h3>{{ 'Inglês' | adsT }}</h3><p class="org">{{ 'Nível C2 · EF SET' | adsT }}</p><p class="when">09/2026</p><p>{{ 'Pontuação geral 72/100. Leitura 73 (C2) e compreensão oral 71 (C2).' | adsT }}</p></div>
-    <p style="margin:8px 0 0"><a class="lk" routerLink="/documentos/idiomas">{{ 'Ver resultado →' | adsT }}</a></p>
-  </div></section>
+<section id="idiomas">
+  <h2>{{ 'Idiomas' | adsT }}</h2>
+  <div>
+    @for (item of languages(); track $index) {
+      <div class="job">
+        <h3>{{ item.name }}</h3>
+        @for (course of item.courses; track $index) {
+          <p class="org">{{ course.level }}
+            @if (course.institution) {
+              - {{ course.institution }}
+            }
+          </p>
+            @if (course.date) {
+              <p class="when">{{course.date}}</p>
+            }
+            @if (course.description) {
+              <p>{{ course.description }}</p>
+            }
+            
+            @for (document of course.documents; track $index) {
+              <p style="margin: 0px 0 20px 0"><a class="lk" [routerLink]="document.link">{{ document.name }}</a></p>
+            }
+        }
+      </div>
+    }
+  </div>
+</section>

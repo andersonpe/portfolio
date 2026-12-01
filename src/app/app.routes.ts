@@ -8,7 +8,7 @@ export const routes: Routes = [
   { path: '', component: Home },
   { path: 'blog', component: Blog },
   { path: 'blog/:slug', component: Post },
-  { path: 'documentos', component: Docs },
-  { path: 'documentos/:cat', component: Docs },
+  { path: 'documents', component: Docs },
+  { path: 'documents/:cat', component: Docs },
   { path: '**', redirectTo: '' },
 ];

@@ -8,8 +8,8 @@
       <button type="button" style="min-height: 44px" (click)="print()">{{ 'Salvar como PDF' | adsT }}</button>
     </div>
     <div class="stats" adsTypewriter="16" [auto]="false" #statsTw="adsTypewriter">
-      @for (s of stats; track s.level) {
-        <div><b>{{ s.item }}</b><span>{{ s.level | adsT }}</span></div>
+      @for (s of stats(); track s.level) {
+        <div><b>{{ s.item }}</b><span>{{ s.level }}</span></div>
       }
     </div>
   </div>
