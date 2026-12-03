@@ -1,16 +1,16 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { AdsTranslatePipe } from '../services/i18n/i18n.service';
+import { ApdsTranslatePipe } from '../services/i18n/i18n.service';
 import { MAP_FILL, MAP_H, MAP_LABELS, MAP_NEIGHBORS, MAP_PINS, MAP_STATES, MAP_W } from './map.data';
 
 /** Mapa estilizado do leste do Nordeste (PE e PB preenchidos; Olinda e João Pessoa marcadas). Estilos: styles.css (.mapa). */
 @Component({
   selector: 'apds-site-region-map',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AdsTranslatePipe],
+  imports: [ApdsTranslatePipe],
   template: `
     <div class="mapa">
       <svg [attr.viewBox]="'0 0 ' + w + ' ' + h" preserveAspectRatio="xMidYMid slice" role="img">
-        <title>{{ 'Mapa estilizado do leste do Nordeste' | adsT }}</title>
+        <title>{{ 'Mapa estilizado do leste do Nordeste' | apdsT }}</title>
         <defs><clipPath id="mc"><rect [attr.width]="w" [attr.height]="h" rx="16" /></clipPath></defs>
         <rect class="mf" [attr.width]="w" [attr.height]="h" rx="16" />
         <g clip-path="url(#mc)">

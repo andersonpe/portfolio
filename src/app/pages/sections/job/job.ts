@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, Pipe, PipeTransform } from "@angular/core";
-import { AdsTranslatePipe, I18nService } from "../../../services/i18n/i18n.service";
+import { ApdsTranslatePipe, I18nService } from "../../../services/i18n/i18n.service";
 import { JobService } from "../../../services/job/job.service";
 import { PluckJoinPipe } from "../../../pipe/PluckJoin.pipe";
 import { DateRangePipe } from "../../../pipe/DateRange.pipe";
@@ -11,7 +11,7 @@ import { MergeDescriptionsPipe } from "../../../pipe/MergeDescriptions.pipe";
   selector: 'apds-job',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ 
-    AdsTranslatePipe,
+    ApdsTranslatePipe,
     PluckJoinPipe,
     DateRangePipe,
     DateDurationPipe,

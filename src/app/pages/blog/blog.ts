@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { AdsTranslatePipe, I18nService } from '../../services/i18n/i18n.service';
+import { ApdsTranslatePipe, I18nService } from '../../services/i18n/i18n.service';
 import { POSTS } from '../../data/posts.data';
 import { PostLayout } from '../../shared/post-layout';
 
@@ -9,7 +9,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').t
 @Component({
   selector: 'app-blog',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AdsTranslatePipe, PostLayout],
+  imports: [ApdsTranslatePipe, PostLayout],
   templateUrl: 'blog.html',
 })
 export class Blog {

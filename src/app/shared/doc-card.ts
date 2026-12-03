@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
-import { AdsTranslatePipe, I18nService } from '../services/i18n/i18n.service';
+import { ApdsTranslatePipe, I18nService } from '../services/i18n/i18n.service';
 import { DocCat, DocItem } from '../data/docs.data';
 
 const CAT: Record<DocCat, string> = { curriculo: 'Currículo', certificados: 'Certificados', idiomas: 'Idiomas' };
@@ -8,7 +8,7 @@ const CAT: Record<DocCat, string> = { curriculo: 'Currículo', certificados: 'Ce
 @Component({
   selector: 'site-doc-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AdsTranslatePipe],
+  imports: [ApdsTranslatePipe],
   host: { style: 'display: block' },
   template: `
     <a class="dc" [href]="doc().file" (click)="open($event)">
@@ -21,7 +21,7 @@ const CAT: Record<DocCat, string> = { curriculo: 'Currículo', certificados: 'Ce
         }
       </span>
       <h3>{{ i18n.pick(doc().title) }}</h3>
-      <p class="dt">{{ category() | adsT }} · {{ doc().type === 'img' ? 'IMG' : 'PDF' }} · {{ doc().date }}</p>
+      <p class="dt">{{ category() | apdsT }} · {{ doc().type === 'img' ? 'IMG' : 'PDF' }} · {{ doc().date }}</p>
     </a>
   `,
 })

@@ -1,23 +1,23 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ContactService } from '../services/contact/contact.service';
-import { AdsTranslatePipe, I18nService } from '../services/i18n/i18n.service';
+import { ApdsTranslatePipe, I18nService } from '../services/i18n/i18n.service';
 
 @Component({
   selector: 'site-contact-form',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AdsTranslatePipe],
+  imports: [ApdsTranslatePipe],
   template: `
     <form (submit)="submit($event)">
-      <label for="cn">{{ 'Nome' | adsT }}</label>
+      <label for="cn">{{ 'Nome' | apdsT }}</label>
       <input id="cn" autocomplete="name" required [value]="name()" (input)="name.set($any($event.target).value)" />
-      <label for="ce">{{ 'Seu e-mail' | adsT }}</label>
+      <label for="ce">{{ 'Seu e-mail' | apdsT }}</label>
       <input id="ce" type="email" autocomplete="email" required [value]="email()" (input)="email.set($any($event.target).value)" />
-      <label for="cm">{{ 'Mensagem' | adsT }}</label>
+      <label for="cm">{{ 'Mensagem' | apdsT }}</label>
       <textarea id="cm" rows="5" required [value]="message()" (input)="message.set($any($event.target).value)"></textarea>
       <!-- campo-isca: pessoas não veem, robôs preenchem -->
       <input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" [value]="trap()" (input)="trap.set($any($event.target).value)" />
-      <button type="submit" class="btn p" [disabled]="busy()">{{ 'Enviar mensagem' | adsT }}</button>
-      <p id="cs" role="status" aria-live="polite">{{ status() | adsT }}</p>
+      <button type="submit" class="btn p" [disabled]="busy()">{{ 'Enviar mensagem' | apdsT }}</button>
+      <p id="cs" role="status" aria-live="polite">{{ status() | apdsT }}</p>
     </form>
   `,
 })

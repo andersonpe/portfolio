@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@angular/core";
-import { AdsTranslatePipe, I18nService } from "../../../services/i18n/i18n.service";
+import { ApdsTranslatePipe, I18nService } from "../../../services/i18n/i18n.service";
 import { EducationService } from "../../../services/education/education";
 import { AdsFilterChips } from "../../../ui/filter-chips";
 import { PostLayout } from "../../../shared/post-layout";
@@ -10,7 +10,7 @@ import { COURSES, SKILLS } from "../../../data/cv.data";
     selector: 'apds-courses',
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        AdsTranslatePipe,
+        ApdsTranslatePipe,
         AdsFilterChips,
         PostLayout
     ],

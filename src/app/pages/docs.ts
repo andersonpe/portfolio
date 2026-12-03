@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, linkedSignal, signal, viewChild } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { AdsTranslatePipe, I18nService } from '../services/i18n/i18n.service';
+import { ApdsTranslatePipe, I18nService } from '../services/i18n/i18n.service';
 import { DOCS } from '../data/docs.data';
 import { DocCard } from '../shared/doc-card';
 import { AdsFilterChips } from '../ui/filter-chips';
@@ -11,15 +11,15 @@ const CATS = ['curriculo', 'certificados', 'idiomas'];
 @Component({
   selector: 'app-docs',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AdsTranslatePipe, AdsFilterChips, AdsDocViewer, DocCard],
+  imports: [ApdsTranslatePipe, AdsFilterChips, AdsDocViewer, DocCard],
   template: `
     <main class="wrap bv">
-      <p class="mt">{{ 'Documentos' | adsT }}</p>
-      <h1>{{ 'Documentos' | adsT }}</h1>
-      <p class="lead">{{ 'Certificados, comprovantes e outros arquivos.' | adsT }}</p>
+      <p class="mt">{{ 'Documentos' | apdsT }}</p>
+      <h1>{{ 'Documentos' | apdsT }}</h1>
+      <p class="lead">{{ 'Certificados, comprovantes e outros arquivos.' | apdsT }}</p>
       <div class="df">
-        <div class="fgr"><span class="flb">{{ 'Tipo' | adsT }}</span><ads-filter-chips [options]="typeOptions()" [(value)]="type" /></div>
-        <div class="fgr"><span class="flb">{{ 'Categoria' | adsT }}</span><ads-filter-chips [options]="catOptions()" [(value)]="category" /></div>
+        <div class="fgr"><span class="flb">{{ 'Tipo' | apdsT }}</span><ads-filter-chips [options]="typeOptions()" [(value)]="type" /></div>
+        <div class="fgr"><span class="flb">{{ 'Categoria' | apdsT }}</span><ads-filter-chips [options]="catOptions()" [(value)]="category" /></div>
       </div>
       @if (items().length) {
         <div class="dg">
@@ -28,7 +28,7 @@ const CATS = ['curriculo', 'certificados', 'idiomas'];
           }
         </div>
       } @else {
-        <p class="ex">{{ 'Nenhum documento com esses filtros.' | adsT }}</p>
+        <p class="ex">{{ 'Nenhum documento com esses filtros.' | apdsT }}</p>
       }
       <ads-doc-viewer [items]="viewerItems()" [labels]="i18n.viewerLabels()" />
     </main>

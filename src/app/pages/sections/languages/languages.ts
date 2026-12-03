@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@angular/core";
-import { AdsTranslatePipe, I18nService } from "../../../services/i18n/i18n.service";
+import { ApdsTranslatePipe, I18nService } from "../../../services/i18n/i18n.service";
 import { SKILLS } from "../../../data/cv.data";
 import { LanguagesService } from "../../../services/languages/languages.service";
 import { RouterLink } from "@angular/router";
@@ -8,7 +8,7 @@ import { RouterLink } from "@angular/router";
     selector: 'apds-languages',
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        AdsTranslatePipe,
+        ApdsTranslatePipe,
         RouterLink
     ],
     templateUrl: 'languages.html',

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@angular/core";
-import { AdsTranslatePipe, I18nService } from "../../../services/i18n/i18n.service";
+import { ApdsTranslatePipe, I18nService } from "../../../services/i18n/i18n.service";
 import { EducationService } from "../../../services/education/education";
 import { AdsFilterChips } from "../../../ui/filter-chips";
 
@@ -7,7 +7,7 @@ import { AdsFilterChips } from "../../../ui/filter-chips";
     selector: 'apds-project',
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        AdsTranslatePipe,
+        ApdsTranslatePipe,
         AdsFilterChips
     ],
     templateUrl: 'project.html',

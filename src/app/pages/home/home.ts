@@ -1,13 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { AdsTranslatePipe, I18nService } from '../../services/i18n/i18n.service';
-import { COURSES, SKILLS } from '../../data/cv.data';
+import { ApdsTranslatePipe, I18nService } from '../../services/i18n/i18n.service';
 import { ContactForm } from '../../shared/contact-form';
 import { PostLayout } from '../../shared/post-layout';
 import { RegionMap } from '../../shared/region-map';
 import { AdsFilterChips } from '../../ui/filter-chips';
-import { AdsTypewriter } from '../../ui/typewriter.directive';
 import { Education } from '../sections/education/education';
 import { Hero } from '../sections/hero/hero';
 import { Job } from '../sections/job/job';
@@ -31,7 +29,12 @@ import { Contact } from '../sections/contact/contact';
     Courses,
     Education, 
     Contact,
-    RouterLink, AdsTranslatePipe, AdsFilterChips, PostLayout, ContactForm, RegionMap],
+    RouterLink, 
+    ApdsTranslatePipe, 
+    AdsFilterChips, 
+    PostLayout, 
+    ContactForm, 
+    RegionMap],
   templateUrl: 'home.html',
 })
 export class Home {

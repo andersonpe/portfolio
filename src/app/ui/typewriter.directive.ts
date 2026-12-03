@@ -5,11 +5,11 @@ import { DestroyRef, Directive, ElementRef, afterNextRender, booleanAttribute, i
  * Uso: <h1 adsTypewriter="42" [delay]="500" (done)="...">Texto <em>destacado</em></h1>
  */
 @Directive({
-  selector: '[adsTypewriter]',
-  exportAs: 'adsTypewriter',
+  selector: '[apdsTypewriter]',
+  exportAs: 'apdsTypewriter',
   host: { '[class.ads-typing]': 'typing()', '[style.visibility]': "!auto() && !started() ? 'hidden' : null" },
 })
-export class AdsTypewriter {
+export class ApdsTypewriter {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   /** milissegundos por caractere */
   readonly speed = input(42, { alias: 'adsTypewriter', transform: (v: unknown) => numberAttribute(v, 42) });

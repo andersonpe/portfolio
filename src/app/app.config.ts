@@ -1,7 +1,7 @@
 import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withComponentInputBinding, withHashLocation, withInMemoryScrolling } from '@angular/router';
 import { CONTACT_ENDPOINT } from './services/contact/contact.service';
-import { routes } from './app.routes';
+import { routes } from './routes/app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
 import { ThemeService } from './services/theme/theme.service';
 
@@ -11,6 +11,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideClientHydration(),
     provideAppInitializer(() => {
+      
       inject(ThemeService).initTheme();
     }),
     provideRouter(

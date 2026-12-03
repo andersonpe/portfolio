@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, viewChild } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { AdsTranslatePipe, I18nService } from '../services/i18n/i18n.service';
+import { ApdsTranslatePipe, I18nService } from '../services/i18n/i18n.service';
 import { DOCS, DocItem } from '../data/docs.data';
 import { POSTS } from '../data/posts.data';
 import { DocCard } from '../shared/doc-card';
@@ -19,36 +19,36 @@ const BODY = [
 @Component({
   selector: 'app-post',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, AdsTranslatePipe, AdsCarousel, AdsDocViewer, DocCard, ShareMenu],
+  imports: [RouterLink, ApdsTranslatePipe, AdsCarousel, AdsDocViewer, DocCard, ShareMenu],
   template: `
     <main class="wrap bv">
       @if (post(); as p) {
-        <a class="lk" routerLink="/blog">{{ '← Voltar ao blog' | adsT }}</a>
-        <p class="mt" style="margin-top: 32px">{{ i18n.pick(p.tag) }} · {{ i18n.date(p.date) }} · {{ p.minutes }} min {{ 'de leitura' | adsT }}</p>
+        <a class="lk" routerLink="/blog">{{ '← Voltar ao blog' | apdsT }}</a>
+        <p class="mt" style="margin-top: 32px">{{ i18n.pick(p.tag) }} · {{ i18n.date(p.date) }} · {{ p.minutes }} min {{ 'de leitura' | apdsT }}</p>
         <h1>{{ i18n.pick(p.title) }}</h1>
         <p class="lead">{{ i18n.pick(p.excerpt) }}</p>
         <site-share-menu [title]="i18n.pick(p.title)" />
         <div class="cv pcv" aria-hidden="true">{{ p.cover }}</div>
         <div class="pb">
-          @for (t of body; track t) { <p>{{ t | adsT }}</p> }
-          <p class="dt">{{ 'Texto de exemplo: substitua pelo conteúdo do artigo.' | adsT }}</p>
+          @for (t of body; track t) { <p>{{ t | apdsT }}</p> }
+          <p class="dt">{{ 'Texto de exemplo: substitua pelo conteúdo do artigo.' | apdsT }}</p>
         </div>
 
         @if (docs().length) {
           <div class="postdocs">
-            <ads-carousel [heading]="'Documentos deste post' | adsT" [prevLabel]="'Anterior' | adsT" [nextLabel]="'Próximo' | adsT">
+            <ads-carousel [heading]="'Documentos deste post' | apdsT" [prevLabel]="'Anterior' | apdsT" [nextLabel]="'Próximo' | apdsT">
               @for (d of docs(); track d.id; let i = $index) {
                 <site-doc-card [doc]="d" (opened)="viewer().open(i)" />
               }
             </ads-carousel>
-            <p style="margin: 14px 0 0"><a class="lk" routerLink="/documentos">{{ 'Ver todos os documentos →' | adsT }}</a></p>
+            <p style="margin: 14px 0 0"><a class="lk" routerLink="/documentos">{{ 'Ver todos os documentos →' | apdsT }}</a></p>
           </div>
           <ads-doc-viewer [items]="viewerItems()" [labels]="i18n.viewerLabels()" />
         }
-        <p style="margin-top: 48px"><a class="lk" routerLink="/blog">{{ '← Voltar ao blog' | adsT }}</a></p>
+        <p style="margin-top: 48px"><a class="lk" routerLink="/blog">{{ '← Voltar ao blog' | apdsT }}</a></p>
       } @else {
         <h1>404</h1>
-        <p style="margin-top: 24px"><a class="lk" routerLink="/blog">{{ '← Voltar ao blog' | adsT }}</a></p>
+        <p style="margin-top: 24px"><a class="lk" routerLink="/blog">{{ '← Voltar ao blog' | apdsT }}</a></p>
       }
     </main>
   `,

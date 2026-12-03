@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
-import { AdsTranslatePipe, I18nService } from "../../../services/i18n/i18n.service";
-import { AdsTypewriter } from "../../../ui/typewriter.directive";
+import { ApdsTranslatePipe, I18nService } from "../../../services/i18n/i18n.service";
+import { ApdsTypewriter } from "../../../ui/typewriter.directive";
 import { StatsService } from "../../../services/stats/stats.service";
 
   export interface RolePeriod {
@@ -17,8 +17,8 @@ export interface CompanyExperience {
   selector: 'apds-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    AdsTypewriter,
-    AdsTranslatePipe],
+    ApdsTypewriter,
+    ApdsTranslatePipe],
   templateUrl: 'hero.html',
 })
 export class Hero {

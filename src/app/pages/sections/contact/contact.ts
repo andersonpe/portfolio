@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { I18nService, AdsTranslatePipe } from '../../../services/i18n/i18n.service';
+import { I18nService, ApdsTranslatePipe } from '../../../services/i18n/i18n.service';
 import { ContactForm } from '../../../shared/contact-form';
 
 @Component({
@@ -9,7 +9,7 @@ import { ContactForm } from '../../../shared/contact-form';
     imports: [
         RouterLink,
         ContactForm,
-        AdsTranslatePipe
+        ApdsTranslatePipe
     ],
     templateUrl: 'contact.html',
 })

@@ -1,16 +1,16 @@
     <main class="wrap bv">
       <p class="mt">Blog</p>
       <h1>Blog</h1>
-      <p class="lead">{{ 'Artigos sobre desenvolvimento, migração de sistemas e integrações.' | adsT }}</p>
+      <p class="lead">{{ 'Artigos sobre desenvolvimento, migração de sistemas e integrações.' | apdsT }}</p>
       <div class="bs">
-        <label class="sro" for="bq">{{ 'Buscar nos posts' | adsT }}</label>
-        <input id="bq" type="search" autocomplete="off" [placeholder]="'Buscar por título, assunto ou palavra-chave' | adsT"
+        <label class="sro" for="bq">{{ 'Buscar nos posts' | apdsT }}</label>
+        <input id="bq" type="search" autocomplete="off" [placeholder]="'Buscar por título, assunto ou palavra-chave' | apdsT"
                [value]="q()" (input)="q.set($any($event.target).value)" (keydown.escape)="clear($event)" />
       </div>
       <p class="dt bn" role="status" aria-live="polite">{{ count() }}</p>
       @if (results().length) {
         <site-post-layout [posts]="results()" [plain]="terms().length > 0" />
       } @else {
-        <p class="ex">{{ 'Nenhum post encontrado.' | adsT }}</p>
+        <p class="ex">{{ 'Nenhum post encontrado.' | apdsT }}</p>
       }
     </main>

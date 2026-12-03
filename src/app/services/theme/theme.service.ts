@@ -1,8 +1,7 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { PLATFORM_ID, REQUEST, Service, effect, inject, signal } from '@angular/core';
 import { SiteTheme } from '../../types/SiteTheme';
-
-const KEY = 'ads-theme';
+import { LOCAL } from '../../data/local/local.data';
 
 @Service()
 export class ThemeService {
@@ -26,8 +25,6 @@ export class ThemeService {
   initTheme() {
     const isBrowser = isPlatformBrowser(this.platformId);
     const theme = this.getThemeFromCookie();
-    console.log(theme);
-    console.log(`[${isBrowser ? 'BROWSER' : 'SERVER'}] Request presente?`, !!this.request, '| Tema:', theme);
     this.applyThemeToDocument(theme);
   }
 
@@ -45,14 +42,14 @@ export class ThemeService {
       ? this.dom.cookie
       : this.request?.headers.get('cookie') || '';
 
-    const match = cookieHeader.match(/(?:^|;\s*)theme=([^;]*)/);
+    const match = cookieHeader.match(/(?:^|;\s*)apds-theme=([^;]*)/);
     return (match?.[1] as 'light' | 'dark') || 'light';
   }
 
   toggle(): void {
     const theme = this.isDark() ? 'light' : 'dark'
     if (isPlatformBrowser(this.platformId)) {
-      document.cookie = `theme=${theme}; path=/; max-age=31536000; SameSite=Lax`;
+      document.cookie = `${LOCAL.THEME}=${theme}; path=/; max-age=31536000; SameSite=Lax`;
     }
     this.theme.set(theme);
     this.applyThemeToDocument(theme);
@@ -64,10 +61,4 @@ export class ThemeService {
     return !!this.dom.defaultView?.matchMedia?.('(prefers-color-scheme: dark)').matches;
   }
 
-  // private read(): SiteTheme {
-  //   try {
-  //     const v = this.dom.defaultView?.localStorage.getItem(KEY);
-  //     return v === 'light' || v === 'dark' ? v : 'dark';
-  //   } catch { return 'auto'; }
-  // }
 }
