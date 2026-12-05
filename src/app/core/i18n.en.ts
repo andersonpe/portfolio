@@ -5,7 +5,7 @@ export const EN: Record<string, string> = {
   'Experiência': 'Experience',
   'Projetos': 'Projects',
   'Competências': 'Skills',
-  'Formação': 'Education',
+  'Formação Acadêmica': 'Education',
   'Idiomas': 'Languages',
   'Cursos e certificados': 'Courses and certificates',
   'Contato': 'Contact',

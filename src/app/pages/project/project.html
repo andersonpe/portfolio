@@ -1,24 +1,27 @@
 <main class="wrap">
-  <section><h2>{{ 'Projetos pessoais' | apdsT }}</h2><div>
-    <div class="filters">
-      <apds-filter-chips [options]="projOptions()" [(value)]="projCat" [label]="'Filtrar projetos' | apdsT" />
-      <div class="vt" role="group">
-        <button type="button" class="vbtn" [attr.aria-pressed]="projView() === 'cards'" [attr.aria-label]="'Visualização em cards' | apdsT" [title]="'Visualização em cards' | apdsT" (click)="projView.set('cards')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
-        </button>
-        <button type="button" class="vbtn" [attr.aria-pressed]="projView() === 'list'" [attr.aria-label]="'Visualização em lista' | apdsT" [title]="'Visualização em lista' | apdsT" (click)="projView.set('list')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg>
-        </button>
+  <section>
+    <h1>{{ 'Projetos pessoais' | apdsT }}</h1>
+    <div>
+      <div class="filters">
+        <apds-filter-chips [options]="projOptions()" [(value)]="projCat" [label]="'Filtrar projetos' | apdsT" />
+        <div class="vt" role="group">
+          <button type="button" class="vbtn" [attr.aria-pressed]="projView() === 'cards'" [attr.aria-label]="'Visualização em cards' | apdsT" [title]="'Visualização em cards' | apdsT" (click)="projView.set('cards')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          </button>
+          <button type="button" class="vbtn" [attr.aria-pressed]="projView() === 'list'" [attr.aria-label]="'Visualização em lista' | apdsT" [title]="'Visualização em lista' | apdsT" (click)="projView.set('list')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="cards" [class.list]="projView() === 'list'">
+        @for (p of visibleProjects(); track p.name) {
+          <article class="card">
+            <h3>{{ p.name }}</h3>
+            <p>{{ '[Descreva em uma ou duas frases o problema que o projeto resolve.]' | apdsT }}</p>
+            <span class="tags">{{ '[Tecnologias]' | apdsT }}</span>
+          </article>
+        }
       </div>
     </div>
-    <div class="cards" [class.list]="projView() === 'list'">
-      @for (p of visibleProjects(); track p.name) {
-        <article class="card">
-          <h3>{{ p.name }}</h3>
-          <p>{{ '[Descreva em uma ou duas frases o problema que o projeto resolve.]' | apdsT }}</p>
-          <span class="tags">{{ '[Tecnologias]' | apdsT }}</span>
-        </article>
-      }
-    </div>
-  </div></section>
+  </section>
 </main>

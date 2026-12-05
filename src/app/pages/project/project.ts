@@ -10,8 +10,9 @@ import { ApdsFilterChips } from "../../ui/filter-chips";
         ApdsFilterChips
     ],
     templateUrl: 'project.html',
+    styleUrl: 'project.scss'
 })
-export class ProjectPage {
+export class ApdsPortfolioProjectPage {
   protected readonly i18n = inject(I18nService);
 
     // Projetos (exemplos): troque pelos reais

@@ -15,27 +15,16 @@ import { SkillCategoryItem } from "../../types/SkillCategoryItem";
     templateUrl: 'skills.html',
     styleUrl: 'skills.scss'
 })
-export class SkillsPage {
+export class ApdsPortfolioSkillPage {
   protected readonly i18n = inject(I18nService);
   private readonly skillService = inject(SkillService)
 
-  skillSelected = signal('todos');
+  skillSelected = signal('all');
   readonly skills = this.skillService.skills;
   readonly skillOptions = this.skillService.skillsOptions;
   
   protected readonly filteredSkills = computed(() => {
-    return this.skills().filter((s) => this.skillSelected() === 'todos' || s.category === this.skillSelected());
+    return this.skills().filter((s) => this.skillSelected() === 'all' || s.category === this.skillSelected());
   });
 
-
-
-
-    /*protected readonly skillCat = signal('todos');
-    protected readonly skillOptions = computed(() => [
-      { value: 'todos', label: this.i18n.t('Todos') }, { value: 'backend', label: this.i18n.t('Back-end') },
-      { value: 'frontend', label: this.i18n.t('Front-end') }, { value: 'mobile', label: 'Mobile' },
-      { value: 'dados', label: this.i18n.t('Bancos de dados') }, { value: 'relatorios', label: this.i18n.t('Relatórios') },
-      { value: 'cloud', label: 'Cloud' }, { value: 'qualidade', label: this.i18n.t('Qualidade') },
-    ]);
-    protected readonly visibleSkills = computed(() => SKILLS.filter((g) => this.skillCat() === 'todos' || g.cat === this.skillCat()));*/
 }

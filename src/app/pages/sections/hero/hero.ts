@@ -3,7 +3,7 @@ import { ApdsTranslatePipe, I18nService } from "../../../services/i18n/i18n.serv
 import { ApdsTypewriter } from "../../../ui/typewriter.directive";
 import { StatsService } from "../../../services/stats/stats.service";
 
-  export interface RolePeriod {
+export interface RolePeriod {
   startDate: string;
   endDate?: string | null;
 }
@@ -14,14 +14,14 @@ export interface CompanyExperience {
 }
 
 @Component({
-  selector: 'apds-hero',
+  selector: 'apds-section-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     ApdsTypewriter,
     ApdsTranslatePipe],
   templateUrl: 'hero.html',
 })
-export class Hero {
+export class ApdsSectionHero {
   protected readonly i18n = inject(I18nService);
   protected readonly statsService = inject(StatsService);
   

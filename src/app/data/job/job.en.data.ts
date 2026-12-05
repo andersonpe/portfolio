@@ -5,8 +5,8 @@ export const JOB: JobItem[] = [
         company: 'Educandus (SCA Sistema de Informática Ltda)',
         location: 'Recife, PE - Brazil',
         roles: [{
-            title: 'Desenvolvedor Estagiário',
-            type: 'Estágio - Presencial',
+            title: 'Software Developer Intern',
+            type: 'Internship - In-office',
             startDate: '03/2017',
             endDate: '02/2018',
             descriptionHTML: [
@@ -19,8 +19,8 @@ export const JOB: JobItem[] = [
         company: 'Educandus (Inovare Educacional Ltda)',
         location: 'Recife, PE - Brazil',
         roles: [{
-            title: 'Desenvolvedor Júnior',
-            type: 'CLT - Presencial',
+            title: 'Junior Developer',
+            type: 'Full-time Employee - In-office',
             startDate: '03/2018',
             endDate: '01/2019',
             descriptionHTML: [
@@ -34,8 +34,8 @@ export const JOB: JobItem[] = [
         location: 'Recife, PE - Brazil',
         roles: [
             {
-                title: 'Desenvolvedor III',
-                type: 'CLT - Presencial',
+                title: 'Level III Developer',
+                type: 'Full-time Employee - In-office',
                 startDate: '01/2019',
                 endDate: '07/2021',
                 descriptionHTML: [
@@ -45,8 +45,8 @@ export const JOB: JobItem[] = [
                 ],
             },
             {
-                title: 'Desenvolvedor IV',
-                type: 'CLT - Remoto',
+                title: 'Level IV Developer',
+                type: 'Full-time Employee - Remote',
                 startDate: '08/2021',
                 endDate: '11/2021',
                 descriptionHTML: [
@@ -54,8 +54,8 @@ export const JOB: JobItem[] = [
                 ],
             },
             {
-                title: 'Desenvolvedor V',
-                type: 'CLT - Remoto',
+                title: 'Level V Developer',
+                type: 'Full-time Employee - Remote',
                 startDate: '12/2021',
                 endDate: '10/2023',
                 descriptionHTML: [
@@ -69,8 +69,8 @@ export const JOB: JobItem[] = [
         location: 'Nova Lima, MG - Brazil',
         
         roles: [{
-            title: 'Desenvolvedor Pleno',
-            type: 'PJ - Remoto',
+            title: 'Mid-Level Developer',
+            type: 'Contractor - Remote',
             startDate: '07/2024',
             endDate: '02/2026',
             descriptionHTML: [

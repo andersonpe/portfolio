@@ -19,8 +19,9 @@ import { MergeDescriptionsPipe } from "../../pipes/MergeDescriptions.pipe";
     MergeDescriptionsPipe
   ],
   templateUrl: 'job.html',
+  styleUrl: 'job.scss'
 })
-export class JobPage {
+export class ApdsPortfolioJobPage {
   protected readonly i18n = inject(I18nService);
   protected readonly jobService = inject(JobService);
   

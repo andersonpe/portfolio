@@ -4,16 +4,11 @@
         <div class="acts">
           <apds-language-switcher></apds-language-switcher>
           <apds-theme-switcher></apds-theme-switcher>
-          <button id="mbtn" class="mbtn" type="button" aria-controls="painel" [attr.aria-expanded]="menuOpen()"
-                  [attr.aria-label]="(menuOpen() ? 'Fechar menu' : 'Abrir menu') | apdsT" (click)="menuOpen.set(!menuOpen())">
-            <svg class="h" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-            <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-            Menu
-          </button>
+          <apds-menu-button></apds-menu-button>
         </div>
       </div>
     </header>
-<apds-site-menu [open]="menuOpen()" (closed)="menuOpen.set(false)" />
+<apds-site-menu [open]="menuService.isOpen()" (closed)="menuService.close()" />
 <router-outlet />
 <apds-site-region-map />
 <apds-site-footer />

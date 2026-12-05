@@ -11,8 +11,9 @@ import { COURSES } from "../../data/cv.data";
         ApdsFilterChips,
     ],
     templateUrl: 'courses.html',
+    styleUrl: 'courses.scss'
 })
-export class CoursesPage {
+export class ApdsPorfolioCoursesPage {
   protected readonly i18n = inject(I18nService);
 
   protected readonly courseCat = signal('todos');

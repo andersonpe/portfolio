@@ -7,8 +7,9 @@ import { EducationService } from "../../services/education/education";
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ApdsTranslatePipe],
   templateUrl: 'education.html',
+  styleUrl: 'education.scss' 
 })
-export class EducationPage {
+export class ApdsPortfolioEducationPage {
   protected readonly i18n = inject(I18nService);
   protected readonly educationService = inject(EducationService);
   

@@ -4,15 +4,16 @@ import { LanguagesService } from "../../services/languages/languages.service";
 import { RouterLink } from "@angular/router";
 
 @Component({
-    selector: 'apds-page-languages',
+    selector: 'apds-page-language',
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         ApdsTranslatePipe,
         RouterLink
     ],
-    templateUrl: 'languages.html',
+    templateUrl: 'language.html',
+    styleUrl: 'language.scss'
 })
-export class LanguagesPage {
+export class ApdsPortfolioLanguagePage {
   protected readonly i18n = inject(I18nService);
 
   protected readonly languagesService = inject(LanguagesService);
