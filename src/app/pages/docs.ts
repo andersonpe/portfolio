@@ -3,7 +3,7 @@ import { Title } from '@angular/platform-browser';
 import { ApdsTranslatePipe, I18nService } from '../services/i18n/i18n.service';
 import { DOCS } from '../data/docs.data';
 import { DocCard } from '../shared/doc-card';
-import { AdsFilterChips } from '../ui/filter-chips';
+import { ApdsFilterChips } from '../ui/filter-chips';
 import { AdsDoc, AdsDocViewer } from '../ui/doc-viewer';
 
 const CATS = ['curriculo', 'certificados', 'idiomas'];
@@ -11,15 +11,15 @@ const CATS = ['curriculo', 'certificados', 'idiomas'];
 @Component({
   selector: 'app-docs',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ApdsTranslatePipe, AdsFilterChips, AdsDocViewer, DocCard],
+  imports: [ApdsTranslatePipe, ApdsFilterChips, AdsDocViewer, DocCard],
   template: `
     <main class="wrap bv">
       <p class="mt">{{ 'Documentos' | apdsT }}</p>
       <h1>{{ 'Documentos' | apdsT }}</h1>
       <p class="lead">{{ 'Certificados, comprovantes e outros arquivos.' | apdsT }}</p>
       <div class="df">
-        <div class="fgr"><span class="flb">{{ 'Tipo' | apdsT }}</span><ads-filter-chips [options]="typeOptions()" [(value)]="type" /></div>
-        <div class="fgr"><span class="flb">{{ 'Categoria' | apdsT }}</span><ads-filter-chips [options]="catOptions()" [(value)]="category" /></div>
+        <div class="fgr"><span class="flb">{{ 'Tipo' | apdsT }}</span><apds-filter-chips [options]="typeOptions()" [(value)]="type" /></div>
+        <div class="fgr"><span class="flb">{{ 'Categoria' | apdsT }}</span><apds-filter-chips [options]="catOptions()" [(value)]="category" /></div>
       </div>
       @if (items().length) {
         <div class="dg">

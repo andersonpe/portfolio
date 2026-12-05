@@ -3,7 +3,7 @@ import { ContactService } from '../services/contact/contact.service';
 import { ApdsTranslatePipe, I18nService } from '../services/i18n/i18n.service';
 
 @Component({
-  selector: 'site-contact-form',
+  selector: 'apds-site-contact-form',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ApdsTranslatePipe],
   template: `
@@ -21,7 +21,7 @@ import { ApdsTranslatePipe, I18nService } from '../services/i18n/i18n.service';
     </form>
   `,
 })
-export class ContactForm {
+export class ApdsContactForm {
   private readonly contact = inject(ContactService);
   private readonly i18n = inject(I18nService);
   protected readonly name = signal('');

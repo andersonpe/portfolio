@@ -1,18 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { ApdsTranslatePipe, I18nService } from '../../services/i18n/i18n.service';
-import { POSTS } from '../../data/posts.data';
-import { PostLayout } from '../../shared/post-layout';
+import { ApdsTranslatePipe, I18nService } from '../../../services/i18n/i18n.service';
+import { POSTS } from '../../../data/posts.data';
+import { PostLayout } from '../post-layout/post-layout';
 
 const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 @Component({
-  selector: 'app-blog',
+  selector: 'app-page-blog',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ApdsTranslatePipe, PostLayout],
   templateUrl: 'blog.html',
 })
-export class Blog {
+export class BlogPage {
   private readonly i18n = inject(I18nService);
   protected readonly q = signal('');
   protected readonly terms = computed(() => norm(this.q()).split(/\s+/).filter(Boolean));

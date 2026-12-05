@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ApdsTranslatePipe } from '../services/i18n/i18n.service';
 import { Flags } from './flags';
+import { LocalizedRouterService } from '../services/localized-routes/localized-routes.service';
 
 @Component({
-  selector: 'site-footer',
+  selector: 'apds-site-footer',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, ApdsTranslatePipe, Flags],
   template: `
@@ -14,22 +15,22 @@ import { Flags } from './flags';
           <div class="fcols">
             <div>
               <h4>{{ 'Perfil' | apdsT }}</h4>
-              <a routerLink="/" fragment="sobre">{{ 'Sobre' | apdsT }}</a>
-              <a routerLink="/" fragment="experiencia">{{ 'Experiência' | apdsT }}</a>
-              <a routerLink="/" fragment="formacao">{{ 'Formação' | apdsT }}</a>
-              <a routerLink="/" fragment="idiomas">{{ 'Idiomas' | apdsT }}</a>
+              <a [routerLink]="navRouter.commands('about')">{{ 'Sobre' | apdsT }}</a>
+              <a [routerLink]="navRouter.commands('experience')">{{ 'Experiência' | apdsT }}</a>
+              <a [routerLink]="navRouter.commands('education')">{{ 'Formação' | apdsT }}</a>
+              <a [routerLink]="navRouter.commands('languages')">{{ 'Idiomas' | apdsT }}</a>
             </div>
             <div>
               <h4>{{ 'Portfólio' | apdsT }}</h4>
-              <a routerLink="/" fragment="projetos">{{ 'Projetos' | apdsT }}</a>
-              <a routerLink="/blog">Blog</a>
-              <a routerLink="/" fragment="competencias">{{ 'Competências' | apdsT }}</a>
-              <a routerLink="/" fragment="cursos">{{ 'Cursos e certificados' | apdsT }}</a>
+              <a [routerLink]="navRouter.commands('projects')">{{ 'Projetos' | apdsT }}</a>
+              <a [routerLink]="navRouter.commands('blog')">Blog</a>
+              <a [routerLink]="navRouter.commands('skills')">{{ 'Competências' | apdsT }}</a>
+              <a [routerLink]="navRouter.commands('courses')">{{ 'Cursos e certificados' | apdsT }}</a>
             </div>
             <div>
               <h4>{{ 'Contato' | apdsT }}</h4>
-              <a routerLink="/" fragment="contato">{{ 'Enviar mensagem' | apdsT }}</a>
-              <a href="mailto:andersonpe@outlook.com">{{ 'E-mail' | apdsT }}</a>
+              <a [routerLink]="navRouter.commands('contact')">{{ 'Enviar mensagem' | apdsT }}</a>
+              <!-- <a href="mailto:andersonpe@outlook.com">{{ 'E-mail' | apdsT }}</a> -->
             </div>
             <div>
               <h4>{{ 'Redes' | apdsT }}</h4>
@@ -50,7 +51,9 @@ import { Flags } from './flags';
     </footer>
   `,
 })
-export class SiteFooter {
+export class ApdsSiteFooter {
+  protected readonly navRouter = inject(LocalizedRouterService);
+  
   protected top(e: Event): void {
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: 'smooth' });

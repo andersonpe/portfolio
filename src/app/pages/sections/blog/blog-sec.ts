@@ -1,8 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@angular/core";
 import { ApdsTranslatePipe, I18nService } from "../../../services/i18n/i18n.service";
-import { EducationService } from "../../../services/education/education";
-import { AdsFilterChips } from "../../../ui/filter-chips";
-import { PostLayout } from "../../../shared/post-layout";
+import { ApdsFilterChips } from "../../../ui/filter-chips";
+import { PostLayout } from "../../blog/post-layout/post-layout";
 import { POSTS } from '../../../data/posts.data';
 
 @Component({
@@ -10,7 +9,7 @@ import { POSTS } from '../../../data/posts.data';
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         ApdsTranslatePipe,
-        AdsFilterChips,
+        ApdsFilterChips,
         PostLayout
     ],
     templateUrl: 'blog-sec.html',

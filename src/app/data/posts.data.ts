@@ -1,9 +1,13 @@
-export interface L10n { pt: string; en: string; }
-export interface Post { slug: string; cover: string; date: string; minutes: number; docs: string[]; tag: L10n; title: L10n; excerpt: L10n; }
+export interface L10n { pt: string; en: string; };
+export interface Slug { pt: string; en: string; };
+export interface Post { slug: Slug; cover: string; date: string; minutes: number; docs: string[]; tag: L10n; title: L10n; excerpt: L10n; }
 /** Posts de exemplo: troque pelo conteúdo real. */
 export const POSTS: Post[] = [
   {
-    "slug": "flash-para-angular",
+    "slug": {
+      pt: "flash-para-angular",
+      en: "flash-to-angular"
+    },
     "cover": "</>",
     "date": "2026-11-12",
     "minutes": 8,
@@ -22,7 +26,10 @@ export const POSTS: Post[] = [
     }
   },
   {
-    "slug": "biblioteca-de-componentes",
+    "slug": {
+      pt: "biblioteca-de-componentes",
+      en: "component-library"
+    },
     "cover": "React",
     "date": "2026-10-28",
     "minutes": 5,
@@ -41,7 +48,10 @@ export const POSTS: Post[] = [
     }
   },
   {
-    "slug": "pix-no-erp",
+    "slug": {
+      pt: "pix-no-erp",
+      en: "pix-into-an-erp"
+    },
     "cover": "PIX",
     "date": "2026-10-05",
     "minutes": 6,
@@ -60,7 +70,10 @@ export const POSTS: Post[] = [
     }
   },
   {
-    "slug": "sql-para-mongodb",
+    "slug": {
+        pt: "sql-para-mongodb",
+        en: "sql-to-mongodb"
+    },
     "cover": "SQL",
     "date": "2026-09-20",
     "minutes": 7,
@@ -84,7 +97,10 @@ export const POSTS: Post[] = [
     }
   },
   {
-    "slug": "testes-em-dotnet",
+    "slug": {
+      pt: "testes-em-dotnet",
+      en: "testing-in-dotnet"
+    },
     "cover": "xUnit",
     "date": "2026-09-02",
     "minutes": 6,

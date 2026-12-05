@@ -1,13 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, input, OnInit, viewChild } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
-import { ApdsTranslatePipe, I18nService } from '../services/i18n/i18n.service';
-import { DOCS, DocItem } from '../data/docs.data';
-import { POSTS } from '../data/posts.data';
-import { DocCard } from '../shared/doc-card';
-import { ShareMenu } from '../shared/share-menu';
-import { AdsCarousel } from '../ui/carousel';
-import { AdsDoc, AdsDocViewer } from '../ui/doc-viewer';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ApdsTranslatePipe, I18nService } from '../../../services/i18n/i18n.service';
+import { DOCS, DocItem } from '../../../data/docs.data';
+import { POSTS } from '../../../data/posts.data';
+import { DocCard } from '../../../shared/doc-card';
+import { ShareMenu } from '../../../shared/share-menu';
+import { AdsCarousel } from '../../../ui/carousel';
+import { AdsDoc, AdsDocViewer } from '../../../ui/doc-viewer';
+import { LocalizedRouterService } from '../../../services/localized-routes/localized-routes.service';
 
 // Texto provisório do corpo dos posts: troque pelo conteúdo real de cada post.
 const BODY = [
@@ -17,7 +18,7 @@ const BODY = [
 ];
 
 @Component({
-  selector: 'app-post',
+  selector: 'app-page-blog-post',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, ApdsTranslatePipe, AdsCarousel, AdsDocViewer, DocCard, ShareMenu],
   template: `
@@ -53,12 +54,39 @@ const BODY = [
     </main>
   `,
 })
-export class Post {
+export class BlogPostPage implements OnInit {
+  private readonly route = inject(ActivatedRoute);
+  private readonly navRouter = inject(LocalizedRouterService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  private searchPost(currentSlug: string) {
+    return POSTS.find(
+      (item) => item.slug.pt === currentSlug || item.slug.en === currentSlug
+    );
+  }
+
+  ngOnInit(): void {
+    this.navRouter.registerParamTranslator('blogPost', (params, targetLang) => {
+      const currentSlug = params['slug'];
+      if (!currentSlug) return params;
+
+      const found = this.searchPost(currentSlug);
+
+      if (!found) return params;
+
+      return { ...params, slug: found.slug[targetLang] };
+    });
+
+    this.destroyRef.onDestroy(() => {
+      this.navRouter.unregisterParamTranslator('blogPost');
+    });
+  }
+
   protected readonly i18n = inject(I18nService);
   /** parâmetro :slug da rota (withComponentInputBinding) */
   readonly slug = input<string>();
   protected readonly body = BODY;
-  protected readonly post = computed(() => POSTS.find((p) => p.slug === this.slug()));
+  protected readonly post = computed(() => this.searchPost(this.slug() as string));
   protected readonly docs = computed(() => (this.post()?.docs ?? []).map((id) => DOCS.find((d) => d.id === id)).filter((d): d is DocItem => !!d));
   protected readonly viewerItems = computed<AdsDoc[]>(() =>
     this.docs().map((d) => ({ title: this.i18n.pick(d.title), url: d.file, type: d.type, meta: d.date })));

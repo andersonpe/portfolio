@@ -5,11 +5,14 @@
     <div class="cta">
       <a class="btn p" routerLink="/" fragment="contato">{{ 'Entrar em contato' | apdsT }}</a>
       <a class="btn" href="https://linkedin.com/in/andersonpdasilva" target="_blank" rel="noopener">LinkedIn</a>
-      <button type="button" style="min-height: 44px" (click)="print()">{{ 'Salvar como PDF' | apdsT }}</button>
-    </div>
-    <div class="stats" apdsTypewriter="16" [auto]="false" #statsTw="apdsTypewriter">
+
+      <button type="button" style="min-height: 44px" (click)="print()">
+        {{ 'Salvar CV como PDF' | apdsT }}
+      </button>
+  </div>
+  <div class="stats" apdsTypewriter="16" [auto]="false" #statsTw="apdsTypewriter">
       @for (s of stats(); track s.level) {
         <div><b>{{ s.item }}</b><span>{{ s.level }}</span></div>
       }
-    </div>
   </div>
+</div>

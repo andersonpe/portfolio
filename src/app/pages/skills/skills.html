@@ -1,0 +1,20 @@
+<main class="wrap">
+  <section>
+    <h1>{{ 'Competências' | apdsT }}</h1>
+    <div>
+      <div class="filters">
+        <apds-filter-chips 
+          [options]="skillOptions()" 
+          [(value)]="skillSelected" 
+          [label]="'Filtrar competências' | apdsT" 
+        />
+      </div>
+      @for (item of filteredSkills(); track item.title) {
+        <div class="grp">
+          <b>{{ item.title }}</b>
+          <span>{{ item.text }}</span>
+        </div>
+      }
+    </div>
+  </section>
+</main>

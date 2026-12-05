@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { I18nService } from '../../core/i18n.service';
-import { POSTS } from '../../data/posts.data';
+import { POSTS } from '../../../data/posts.data';
 import { Blog } from './blog';
 
 describe('Blog (busca)', () => {

@@ -1,18 +1,17 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@angular/core";
-import { ApdsTranslatePipe, I18nService } from "../../../services/i18n/i18n.service";
-import { EducationService } from "../../../services/education/education";
-import { AdsFilterChips } from "../../../ui/filter-chips";
+import { ApdsTranslatePipe, I18nService } from "../../services/i18n/i18n.service";
+import { ApdsFilterChips } from "../../ui/filter-chips";
 
 @Component({
-    selector: 'apds-project',
+    selector: 'apds-page-project',
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         ApdsTranslatePipe,
-        AdsFilterChips
+        ApdsFilterChips
     ],
     templateUrl: 'project.html',
 })
-export class Project {
+export class ProjectPage {
   protected readonly i18n = inject(I18nService);
 
     // Projetos (exemplos): troque pelos reais

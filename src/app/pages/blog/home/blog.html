@@ -9,7 +9,7 @@
       </div>
       <p class="dt bn" role="status" aria-live="polite">{{ count() }}</p>
       @if (results().length) {
-        <site-post-layout [posts]="results()" [plain]="terms().length > 0" />
+        <apds-page-post-layout [posts]="results()" [plain]="terms().length > 0" />
       } @else {
         <p class="ex">{{ 'Nenhum post encontrado.' | apdsT }}</p>
       }

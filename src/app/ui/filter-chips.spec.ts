@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { AdsFilterChips } from './filter-chips';
+import { ApdsFilterChips } from './filter-chips';
 
 @Component({
-  imports: [AdsFilterChips],
+  imports: [ApdsFilterChips],
   template: `<ads-filter-chips [options]="opts" [(value)]="selected" label="Tipo" />`,
 })
 class Host {

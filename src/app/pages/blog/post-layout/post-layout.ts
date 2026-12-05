@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ApdsTranslatePipe, I18nService } from '../services/i18n/i18n.service';
-import { Post } from '../data/posts.data';
+import { ApdsTranslatePipe, I18nService } from '../../../services/i18n/i18n.service';
+import { Post } from '../../../data/posts.data';
+import { LocalizedRouterService } from '../../../services/localized-routes/localized-routes.service';
 
 /** Layout "destaque + lista" do blog. Estilos: styles.css (.bl, .cv, .mt, .mini). */
 @Component({
-  selector: 'site-post-layout',
+  selector: 'apds-page-post-layout',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, ApdsTranslatePipe],
   template: `
@@ -14,7 +15,7 @@ import { Post } from '../data/posts.data';
         <div>
           <div class="cv" aria-hidden="true">{{ f.cover }}</div>
           <p class="mt">{{ plain() ? '' : ('Em destaque' | apdsT) + ' · ' }}{{ i18n.pick(f.tag) }}</p>
-          <h3><a [routerLink]="['/blog', f.slug]">{{ i18n.pick(f.title) }}</a></h3>
+          <h3><a [routerLink]="navRouter.commands('blogPost', i18n.lang(), { slug: i18n.pick(f.slug) })">{{ i18n.pick(f.title) }}</a></h3>
           <p class="ex">{{ i18n.pick(f.excerpt) }}</p>
           <a class="lk" [routerLink]="['/blog', f.slug]">{{ 'Ler artigo →' | apdsT }}</a>
         </div>
@@ -36,6 +37,7 @@ import { Post } from '../data/posts.data';
 })
 export class PostLayout {
   protected readonly i18n = inject(I18nService);
+  private readonly navRouter = inject(LocalizedRouterService);
   readonly posts = input.required<Post[]>();
   readonly allLink = input(false);
   /** true = sem o rótulo "Em destaque" (ex.: resultados de busca) */

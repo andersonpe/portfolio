@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { I18nService } from '../core/i18n.service';
 import { POSTS } from '../data/posts.data';
-import { Blog } from './blog/blog';
+import { Blog } from './blog/home/blog';
 
 describe('Blog (busca)', () => {
   beforeEach(() => {

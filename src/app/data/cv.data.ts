@@ -1,42 +1,6 @@
 export interface Group { cat: string; title: string; text: string; }
 /** Textos em português: a tradução vem de core/i18n.en.ts. */
-export const SKILLS: Group[] = [
-  {
-    "cat": "backend",
-    "title": "Back-end",
-    "text": "C#, .NET Framework, .NET Core, PHP, Laravel, CodeIgniter, APIs REST"
-  },
-  {
-    "cat": "frontend",
-    "title": "Front-end",
-    "text": "Angular 2+, React.js, Storybook, HTML5, CSS, JavaScript, jQuery, DevExtreme, Google Material UI"
-  },
-  {
-    "cat": "mobile",
-    "title": "Mobile",
-    "text": "Ionic, Apache Cordova (Android e iOS)"
-  },
-  {
-    "cat": "dados",
-    "title": "Bancos de dados",
-    "text": "SQL Server, Oracle, PL/SQL, MongoDB"
-  },
-  {
-    "cat": "relatorios",
-    "title": "Relatórios",
-    "text": "JasperReports, XML"
-  },
-  {
-    "cat": "cloud",
-    "title": "Cloud",
-    "text": "AWS (S3, Backup, Bedrock), Microsoft Azure (Fundamentos)"
-  },
-  {
-    "cat": "qualidade",
-    "title": "Qualidade e práticas",
-    "text": "Clean Code, testes unitários com xUnit, TDD, Selenium, CI/CD"
-  }
-];
+
 export const COURSES: Group[] = [
   {
     "cat": "dados",

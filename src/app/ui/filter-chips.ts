@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, input, model } from '@angular/core';
 
-export interface AdsChipOption { value: string; label: string; }
+export interface ApdsChipOption { value: string; label: string; }
 
-/** Uso: <ads-filter-chips [options]="opts" [(value)]="selecionado" label="Categoria" /> */
+/** Uso: <apds-filter-chips [options]="opts" [(value)]="selecionado" label="Categoria" /> */
 @Component({
-  selector: 'ads-filter-chips',
+  selector: 'apds-filter-chips',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   template: `
@@ -23,8 +23,8 @@ export interface AdsChipOption { value: string; label: string; }
     .ads-chip[aria-pressed='true'] { background: var(--ads-btn); color: var(--ads-on-btn); border-color: var(--ads-btn); }
   `,
 })
-export class AdsFilterChips {
-  readonly options = input.required<AdsChipOption[]>();
+export class ApdsFilterChips {
+  readonly options = input.required<ApdsChipOption[]>();
   readonly value = model<string>('todos');
   readonly label = input<string>('');
 }

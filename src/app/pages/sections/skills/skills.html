@@ -1,6 +1,0 @@
-  <section id="competencias"><h2>{{ 'Competências' | apdsT }}</h2><div>
-    <div class="filters"><ads-filter-chips [options]="skillOptions()" [(value)]="skillCat" [label]="'Filtrar competências' | apdsT" /></div>
-    @for (g of visibleSkills(); track g.title) {
-      <div class="grp"><b>{{ g.title | apdsT }}</b><span>{{ g.text | apdsT }}</span></div>
-    }
-  </div></section>

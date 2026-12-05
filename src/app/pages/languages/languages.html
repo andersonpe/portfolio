@@ -1,0 +1,29 @@
+<main class="wrap">
+  <section>
+    <h2>{{ 'Idiomas' | apdsT }}</h2>
+    <div>
+      @for (item of languages(); track $index) {
+        <div class="job">
+          <h3>{{ item.name }}</h3>
+          @for (course of item.courses; track $index) {
+            <p class="org">{{ course.level }}
+              @if (course.institution) {
+                - {{ course.institution }}
+              }
+            </p>
+              @if (course.date) {
+                <p class="when">{{course.date}}</p>
+              }
+              @if (course.description) {
+                <p>{{ course.description }}</p>
+              }
+              
+              @for (document of course.documents; track $index) {
+                <p style="margin: 0px 0 20px 0"><a class="lk" [routerLink]="document.link">{{ document.name }}</a></p>
+              }
+          }
+        </div>
+      }
+    </div>
+  </section>
+</main>

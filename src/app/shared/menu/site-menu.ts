@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input, output } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { ApdsTranslatePipe } from '../services/i18n/i18n.service';
-import { MenuService } from '../services/menu/menu.service';
-import { MenuItem } from '../types/MenuItem';
-import { LocalizedRouterService } from '../services/localized-routes/localized-routes.service';
+import { ApdsTranslatePipe } from '../../services/i18n/i18n.service';
+import { MenuService } from '../../services/menu/menu.service';
+import { MenuItem } from '../../types/MenuItem';
+import { LocalizedRouterService } from '../../services/localized-routes/localized-routes.service';
 
 @Component({
   selector: 'apds-site-menu',

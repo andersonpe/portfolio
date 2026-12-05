@@ -1,6 +1,7 @@
-  <section id="projetos"><h2>{{ 'Projetos pessoais' | apdsT }}</h2><div>
+<main class="wrap">
+  <section><h2>{{ 'Projetos pessoais' | apdsT }}</h2><div>
     <div class="filters">
-      <ads-filter-chips [options]="projOptions()" [(value)]="projCat" [label]="'Filtrar projetos' | apdsT" />
+      <apds-filter-chips [options]="projOptions()" [(value)]="projCat" [label]="'Filtrar projetos' | apdsT" />
       <div class="vt" role="group">
         <button type="button" class="vbtn" [attr.aria-pressed]="projView() === 'cards'" [attr.aria-label]="'Visualização em cards' | apdsT" [title]="'Visualização em cards' | apdsT" (click)="projView.set('cards')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
@@ -20,3 +21,4 @@
       }
     </div>
   </div></section>
+</main>

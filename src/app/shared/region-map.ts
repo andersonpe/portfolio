@@ -30,7 +30,7 @@ import { MAP_FILL, MAP_H, MAP_LABELS, MAP_NEIGHBORS, MAP_PINS, MAP_STATES, MAP_W
     </div>
   `,
 })
-export class RegionMap {
+export class ApdsRegionMap {
   protected readonly w = MAP_W;
   protected readonly h = MAP_H;
   protected readonly fill = MAP_FILL;

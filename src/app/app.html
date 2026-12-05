@@ -13,6 +13,7 @@
         </div>
       </div>
     </header>
-    <apds-site-menu [open]="menuOpen()" (closed)="menuOpen.set(false)" />
-    <router-outlet />
-    <site-footer />
+<apds-site-menu [open]="menuOpen()" (closed)="menuOpen.set(false)" />
+<router-outlet />
+<apds-site-region-map />
+<apds-site-footer />

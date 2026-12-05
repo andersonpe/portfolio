@@ -1,19 +1,18 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { I18nService, ApdsTranslatePipe } from '../../../services/i18n/i18n.service';
-import { ContactForm } from '../../../shared/contact-form';
+import { I18nService, ApdsTranslatePipe } from '../../services/i18n/i18n.service';
+import { ApdsContactForm } from '../../shared/contact-form';
 
 @Component({
-    selector: 'apds-contact',
+    selector: 'apds-page-contact',
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        RouterLink,
-        ContactForm,
+        ApdsContactForm,
         ApdsTranslatePipe
     ],
     templateUrl: 'contact.html',
 })
-export class Contact {
+export class ApdsPortfolioContactPage {
   protected readonly i18n = inject(I18nService);
 
   constructor() {
